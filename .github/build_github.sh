@@ -39,9 +39,9 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:Key string LCOpenSideStore" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
-# download SideStore
+# download SideStore (default: ifeelok fork; override via SIDESTORE_IPA_URL)
 cd tmp
-wget https://github.com/LiveContainer/SideStore/releases/download/nightly/SideStore.ipa
+wget "${SIDESTORE_IPA_URL:-https://github.com/ifeelok/SideStore/releases/download/nightly/SideStore.ipa}"
 unzip SideStore.ipa
 cd ..
 
