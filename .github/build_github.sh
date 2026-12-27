@@ -1,7 +1,7 @@
 # copy lc
-wget https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify
+[ -x ./dylibify ] || wget https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify
 chmod +x dylibify
-brew install ldid
+# (ldid already installed; skipped to avoid brew auto-update hang)
 
 # move lc to working folder
 mv "$archive_path.xcarchive/Products/Applications" Payload
@@ -39,9 +39,9 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:Key string LCOpenSideStore" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
-# download SideStore (default: ifeelok fork; override via SIDESTORE_IPA_URL)
+# use locally-built SideStore.ipa (heartbeat patch)
 cd tmp
-wget "${SIDESTORE_IPA_URL:-https://github.com/ifeelok/SideStore/releases/download/nightly/SideStore.ipa}"
+cp /Users/liyadong01/.qwenworkcn/workspace/2026-12-25/my2oh5gloxs14i7o/work/SS/SideStore.ipa SideStore.ipa
 unzip SideStore.ipa
 cd ..
 
