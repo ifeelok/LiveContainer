@@ -1,3 +1,24 @@
+> # ⚠️ 本仓库是个人 Fork（LiveContainer + SideStore 二合一 · 免回环续签）
+>
+> 这是官方 LiveContainer 的**个人 fork**，把 **SideStore 内置成二合一 ipa**，并做了一套**免电脑常驻、免回环 VPN 的 Apple ID 续签/安装**方案，目的是**不与 Loon 等代理工具抢 iOS 唯一的 VPN/tunnel 槽**。默认分支：**`heartbeat-patch`**。
+>
+> **本 fork 相对上游的改动（分布在多个 fork）**
+> - **SideStore**（`ifeelok/SideStore`）：`self-direct 本机直连`（自动探测 en0/热点 IPv4 拼 `::ffff:<IP>` 作 lockdown endpoint，免手填、换网自动跟随）+ **探活回退**（按 en0→bridge100 逐个 lo0 TCP 探活、坏接口自动跳过、带缓存）+ **回前台/拨开关即时重扫**（免手点 Confirm）+ 健康检查接受 bridge 接口。
+> - **minimuxer**（`ifeelok/minimuxer`）：**心跳补丁**（`HeartbeatService`，防 iOS 26.4+ peer 检查/空闲掐断直连会话）；`IDevice` 依赖指向 fork 的 lo0 版 xcframework release。
+> - **SideSign**（`ifeelok/SideSign`，`fix-login-headers`）：GrandSlam 加 `X-Apple-I-Client-Bundle-Id` / `X-Apple-Client-App-Name` → 修登录 **-20970**（-29004 需 anisette 服务器回 `serialNumber`）。
+> - **idevice**（`ifeelok/idevice`，`lo0-hotspot`）：`TcpProvider::connect` 加 **`IPV6_BOUND_IF=lo0` + 源绑 `::ffff:<IP>:0`** → 让**个人热点(bridge100)**也能免 VPN 直连（纯蜂窝 pdp 是 point-to-point，不行）。
+> - **LiveContainer**（本仓库）：`build_github.sh` 通过 `SIDESTORE_IPA_URL` 拉上述 SideStore.ipa 合成二合一；已同步上游（含 add-on 管理 / multi-LC / 网格视图等）。
+>
+> **产物**：Releases → tag **`nightly`** → `LiveContainer+SideStore.ipa`（含以上全部）。
+>
+> **怎么编**：本机 `bash build-all.sh`（见文档库）；或 GitHub Actions（`build.yml`，需账号有 macOS 机时；SideStore 侧需 `macos-26` runner 提供 iOS 26.4 SDK）。
+>
+> **完整文档 / 补丁 / 编译脚本**：私有仓库 `ifeelok/lcsidestore-project`。
+>
+> **免责**：这是个人维护的 fork，非官方 LiveContainer；请自行评估信任与数据风险（下方官方 CAUTION 同样适用）。上游项目与版权归属其作者。
+
+---
+
 <div align="center">
    <img width="217" height="217" src="./screenshots/livecontainer_icon.png" alt="Logo">
 </div>
