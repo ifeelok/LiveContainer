@@ -1,6 +1,6 @@
 > # ⚠️ 本仓库是个人 Fork（LiveContainer + SideStore 二合一 · 免回环续签）
 >
-> 这是官方 LiveContainer 的**个人 fork**，把 **SideStore 内置成二合一 ipa**，并做了一套**免电脑常驻、免回环 VPN 的 Apple ID 续签/安装**方案，目的是**不与 Loon 等代理工具抢 iOS 唯一的 VPN/tunnel 槽**。默认分支：**`heartbeat-patch`**。
+> 这是官方 LiveContainer 的**个人 fork**，把 **SideStore 内置成二合一 ipa**，并实现了一套**免电脑常驻、免回环 VPN 的 Apple ID 续签/安装**方案：全程**不占用 iOS 唯一的系统 VPN/tunnel 通道**，可与各类代理、抓包等工具共存。默认分支：**`heartbeat-patch`**。
 >
 > **本 fork 相对上游的改动（分布在多个 fork）**
 > - **SideStore**（`ifeelok/SideStore`）：`self-direct 本机直连`（自动探测 en0/热点 IPv4 拼 `::ffff:<IP>` 作 lockdown endpoint，免手填、换网自动跟随）+ **探活回退**（按 en0→bridge100 逐个 lo0 TCP 探活、坏接口自动跳过、带缓存）+ **回前台/拨开关即时重扫**（免手点 Confirm）+ 健康检查接受 bridge 接口。
