@@ -11,9 +11,7 @@
 >
 > **产物**：Releases → tag **`nightly`** → `LiveContainer+SideStore.ipa`（含以上全部）。
 >
-> **怎么编**：本机 `bash build-all.sh`（见文档库）；或 GitHub Actions（`build.yml`，需账号有 macOS 机时；SideStore 侧需 `macos-26` runner 提供 iOS 26.4 SDK）。
->
-> **完整文档 / 补丁 / 编译脚本**：私有仓库 `ifeelok/lcsidestore-project`。
+> **怎么编**：本机 `bash build-all.sh`；或 GitHub Actions（`build.yml`，需账号有 macOS 机时；SideStore 侧需 `macos-26` runner 提供 iOS 26.4 SDK）。
 >
 > **免责**：这是个人维护的 fork，非官方 LiveContainer；请自行评估信任与数据风险（下方官方 CAUTION 同样适用）。上游项目与版权归属其作者。
 
