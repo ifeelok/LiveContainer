@@ -1,8 +1,7 @@
 name: Xcode - Build
 
-on: 
-  push:
-  pull_request:
+# fork: 仅手动触发（去掉 push / pull_request，避免每次提交自动跑 CI）
+on:
   workflow_dispatch:
     inputs: 
       release__nightly:
