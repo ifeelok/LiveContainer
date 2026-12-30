@@ -81,3 +81,69 @@ ldid -S.github/sidelc/LiveWidgetExtension_adhoc.xml ./Payload/LiveContainer.app/
 
 # package
 zip -r "$scheme+SideStore.ipa" "Payload" -x "._*" -x ".DS_Store" -x "__MACOSX"
+
+# ---------------------------------------------------------------------------
+# fork: 出包自校验。
+# 主程序的 entitlements 来自 CODE_SIGN_ENTITLEMENTS=entitlements.xml；只要打包时
+# 多加了 CODE_SIGNING_ALLOWED=NO（或任何让 Xcode 不产签名的改动），entitlements
+# 就整个不落地：包照样装得上，一打开就 "App Group container inaccessible"。
+# 这种包不该靠人肉试出来，所以在这里直接失败。
+# ---------------------------------------------------------------------------
+verify_entitlements() {
+  _ipa="$1"
+  if [ ! -f "$_ipa" ]; then
+    echo "FAIL: 产物不存在 $_ipa"
+    exit 1
+  fi
+  if ! command -v codesign >/dev/null 2>&1; then
+    echo "WARN: 本机没有 codesign，跳过 entitlements 校验"
+    return 0
+  fi
+
+  _tmp=$(mktemp -d)
+  if ! unzip -q -o "$_ipa" "Payload/$scheme.app/LiveContainer" -d "$_tmp"; then
+    echo "FAIL: $_ipa 里找不到 Payload/$scheme.app/LiveContainer"
+    exit 1
+  fi
+
+  _ent=$(codesign -d --entitlements :- "$_tmp/Payload/$scheme.app/LiveContainer" 2>/dev/null)
+  case "$_ent" in
+    *group.com.SideStore.SideStore*) ;;
+    *)
+      echo "FAIL: $_ipa 的主程序缺少 com.apple.security.application-groups(group.com.SideStore.SideStore)"
+      echo "      -> 装上就打不开（App Group container inaccessible）。检查是否误用 CODE_SIGNING_ALLOWED=NO"
+      exit 1
+      ;;
+  esac
+  case "$_ent" in
+    *get-task-allow*) ;;
+    *)
+      echo "FAIL: $_ipa 的主程序缺少 get-task-allow（LC 注入与重签流程需要）"
+      exit 1
+      ;;
+  esac
+
+  rm -rf "$_tmp"
+  echo "OK: $_ipa — entitlements(app group / get-task-allow) 校验通过"
+}
+
+# 只有二合一才有的东西（纯 LiveContainer.ipa 打这些还没并进来）
+verify_sidestore_contents() {
+  _ipa="$1"
+  for _need in "SideStoreApp.framework/SideStore" "SideStoreApp.framework/LCAppInfo.plist" \
+               "LiveWidgetExtension.appex/LiveWidgetExtension" "SideStoreSupport.framework" "SideBackup.ipa"; do
+    if ! unzip -l "$_ipa" | grep -q "$_need"; then
+      echo "FAIL: $_ipa 缺少 $_need"
+      exit 1
+    fi
+  done
+  if ! unzip -p "$_ipa" "Payload/$scheme.app/Info.plist" | plutil -extract ALTAppGroups raw - >/dev/null 2>&1; then
+    echo "FAIL: $_ipa 的 Info.plist 没有 ALTAppGroups"
+    exit 1
+  fi
+  echo "OK: $_ipa — 二合一结构校验通过（SideStore 主体 / widget / app group 声明齐全）"
+}
+
+verify_entitlements "$scheme.ipa"
+verify_entitlements "$scheme+SideStore.ipa"
+verify_sidestore_contents "$scheme+SideStore.ipa"

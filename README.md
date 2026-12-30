@@ -13,7 +13,7 @@
 >
 > **产物**：Releases → tag **`nightly`** → `LiveContainer+SideStore.ipa`（含以上全部）。
 >
-> **怎么编**：本机 `bash build-all.sh`；或 GitHub Actions（`build.yml`，需账号有 macOS 机时；SideStore 侧需 `macos-26` runner 提供 iOS 26.4 SDK）。
+> **怎么编**：本机 `bash build-all.sh`；或 GitHub Actions（`build.yml`，需账号有 macOS 机时；SideStore 侧需 `macos-26` runner 提供 iOS 26.4 SDK）。**LC 侧的 `xcodebuild archive` 不要加 `CODE_SIGNING_ALLOWED=NO`** —— 主程序 entitlements 由 `entitlements.xml` 提供，不产签名就等于没有 app group，包能装但一开就报 "App Group container inaccessible"。`build_github.sh` 末尾已加自校验（entitlements + 二合一结构），不通过直接 fail。
 >
 > **免责**：这是个人维护的 fork，非官方 LiveContainer；请自行评估信任与数据风险（下方官方 CAUTION 同样适用）。上游项目与版权归属其作者。
 
