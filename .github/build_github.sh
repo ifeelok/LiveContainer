@@ -42,8 +42,13 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 # use locally-built SideStore.ipa (heartbeat patch)
 cd tmp
 # fetch SideStore.ipa (override SIDESTORE_IPA_URL in CI; defaults to our fork's nightly release)
+# Local paths are accepted so build-all.sh can embed the freshly built SideStore.ipa.
 : "${SIDESTORE_IPA_URL:=https://github.com/ifeelok/SideStore/releases/download/nightly/SideStore.ipa}"
-wget "$SIDESTORE_IPA_URL" -O SideStore.ipa
+case "$SIDESTORE_IPA_URL" in
+  http://*|https://*) wget "$SIDESTORE_IPA_URL" -O SideStore.ipa ;;
+  file://*)           cp "${SIDESTORE_IPA_URL#file://}" SideStore.ipa ;;
+  *)                  cp "$SIDESTORE_IPA_URL" SideStore.ipa ;;
+esac
 unzip SideStore.ipa
 cd ..
 
