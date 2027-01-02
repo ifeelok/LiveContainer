@@ -16,13 +16,13 @@
       "subtitle": "Run iOS apps without actually installing them!",
       "version": "3.8.19",
       "versionDate": "2027-01-02",
-      "versionDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1",
+      "versionDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1+5c3164a（登录修复 / 心跳跟随设备间隔 / 3 App Limit 开关可用 / 健康检查探对地址 / 内置源指向本仓库）",
       "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
       "localizedDescription": "Run iOS apps without actually installing them!",
       "iconURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
       "tintColor": "#0784FC",
       "category": "utilities",
-      "size": 33875806,
+      "size": 33882474,
       "screenshotURLs": [
         "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/1.png"
       ],
@@ -84,7 +84,7 @@
           "date": "2027-01-02T00:00:00Z",
           "localizedDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1",
           "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
-          "size": 33875806
+          "size": 33882474
         }
       ],
       "releaseChannels": [
@@ -94,9 +94,9 @@
             {
               "version": "3.8.19",
               "date": "2027-01-02T00:00:00Z",
-              "localizedDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1",
+              "localizedDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1+5c3164a（登录修复 / 心跳跟随设备间隔 / 3 App Limit 开关可用 / 健康检查探对地址 / 内置源指向本仓库）",
               "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
-              "size": 33875806
+              "size": 33882474
             }
           ]
         }
