@@ -15,14 +15,14 @@
       "developerName": "LiveContainer Team",
       "subtitle": "Run iOS apps without actually installing them!",
       "version": "3.8.19",
-      "versionDate": "2027-01-02",
+      "versionDate": "2027-01-02T17:40:00Z",
       "versionDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1+5c3164a（登录修复 / 心跳跟随设备间隔 / 3 App Limit 开关可用 / 健康检查探对地址 / 内置源指向本仓库）",
       "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
       "localizedDescription": "Run iOS apps without actually installing them!",
       "iconURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
       "tintColor": "#0784FC",
       "category": "utilities",
-      "size": 33882474,
+      "size": 33959067,
       "screenshotURLs": [
         "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/1.png"
       ],
@@ -104,6 +104,15 @@
     }
   ],
   "news": [
+    {
+      "identifier": "com.ifeelok.news.20270102b",
+      "date": "2027-01-02T17:40:00Z",
+      "title": "已完整合并上游 LiveContainerSupport",
+      "caption": "SideStore 合并上游 11 个提交（含 BariStore 签名修复与 iPad 侧边栏），SideSign 子模块换成合并后的我们 fork；内置源指向本仓库；设置页版本号下多一行 SideStore 构建号。",
+      "tintColor": "#32ADE6",
+      "appID": "com.kdt.livecontainer",
+      "notify": true
+    },
     {
       "identifier": "com.ifeelok.news.20270102",
       "date": "2027-01-02T15:00:00Z",
