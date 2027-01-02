@@ -215,20 +215,25 @@ void installSideStoreHooks(void) {
         method_setImplementation(viewDidLoadMethod, (IMP)SideStoreMyAppsViewController_hook_viewDidload);
         class_addMethod(PrivClass(MyAppsViewController), @selector(escapeButtonTapped:), (IMP)SideStoreMyAppsViewController_hook_escapeButtonTapped, "v@:@");
         
-        // add version number
+        // fork: 底部版本水印（SSInstallVersionWindow：LC/SS 版本 + iOS build + 机型）默认不显示。
+        //       它会一直浮在屏幕最底部（UIWindowLevelAlert），盖住 SideStore 的 tab bar 上沿。
+        //       想找回来就把 showVersionWatermark 改成 YES。
+        static BOOL showVersionWatermark = NO;
         SSVersionWindows = [NSMutableDictionary dictionary];
 
-        SSSceneObserver =
-        [NSNotificationCenter.defaultCenter addObserverForName:UISceneDidActivateNotification
-                                                        object:nil
-                                                         queue:NSOperationQueue.mainQueue
-                                                    usingBlock:^(NSNotification *notification) {
-            UIScene *scene = notification.object;
-            
-            if ([scene isKindOfClass:UIWindowScene.class]) {
-                SSInstallVersionWindow((UIWindowScene *)scene);
-            }
-        }];
+        if (showVersionWatermark) {
+            SSSceneObserver =
+            [NSNotificationCenter.defaultCenter addObserverForName:UISceneDidActivateNotification
+                                                            object:nil
+                                                             queue:NSOperationQueue.mainQueue
+                                                        usingBlock:^(NSNotification *notification) {
+                UIScene *scene = notification.object;
+                
+                if ([scene isKindOfClass:UIWindowScene.class]) {
+                    SSInstallVersionWindow((UIWindowScene *)scene);
+                }
+            }];
+        }
         
         
         
