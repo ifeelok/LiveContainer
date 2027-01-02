@@ -49,6 +49,33 @@ case "$SIDESTORE_IPA_URL" in
   file://*)           cp "${SIDESTORE_IPA_URL#file://}" SideStore.ipa ;;
   *)                  cp "$SIDESTORE_IPA_URL" SideStore.ipa ;;
 esac
+
+# fork: 取回来的 SideStore.ipa 必须先自检再用。被截断的下载（CI 超时 / 网络抖动 /
+# wget 只写了半截）以前会一路往下走：unzip 失败但脚本没有 set -e，于是
+# mv SideStore.app 静默跳过，最后打出一个只有 LC 的"假二合一"（3MB 而不是 33MB），
+# 装上就是少 SideStore。这里直接失败，别把残包发出去。
+if [ ! -s SideStore.ipa ]; then
+  echo "FAIL: SideStore.ipa 取不到或为空（SIDESTORE_IPA_URL=$SIDESTORE_IPA_URL）"
+  exit 1
+fi
+if ! unzip -tqq SideStore.ipa >/dev/null 2>&1; then
+  echo "FAIL: SideStore.ipa 不是完整 zip（下载被截断？大小 $(wc -c < SideStore.ipa) 字节）"
+  exit 1
+fi
+if [ "$(wc -c < SideStore.ipa)" -lt 1000000 ]; then
+  echo "FAIL: SideStore.ipa 只有 $(wc -c < SideStore.ipa) 字节，不像正常产物"
+  exit 1
+fi
+if [ -n "${SIDESTORE_IPA_SHA256:-}" ]; then
+  _got=$(shasum -a 256 SideStore.ipa | awk '{print $1}')
+  if [ "$_got" != "$SIDESTORE_IPA_SHA256" ]; then
+    echo "FAIL: SideStore.ipa SHA-256 不符（期望 $SIDESTORE_IPA_SHA256，实际 $_got）"
+    exit 1
+  fi
+  echo "OK: SideStore.ipa SHA-256 匹配"
+fi
+echo "OK: SideStore.ipa 可用（$(wc -c < SideStore.ipa) 字节）"
+
 unzip SideStore.ipa
 cd ..
 
