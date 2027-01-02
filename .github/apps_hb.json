@@ -3,9 +3,9 @@
   "identifier": "com.ifeelok.source",
   "subtitle": "ifeelok 的 LiveContainer+SideStore fork 源",
   "description": "LiveContainer+SideStore 二合一 fork 的 App 源（ifeelok）。nightly 从这里取。",
-  "iconURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
+  "iconURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/source-icon.png",
   "tintColor": "#0784FC",
-  "headerURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
+  "headerURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/source-header.png",
   "website": "https://github.com/ifeelok/LiveContainer",
   "apps": [
     {
@@ -19,12 +19,12 @@
       "versionDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1+5c3164a（登录修复 / 心跳跟随设备间隔 / 3 App Limit 开关可用 / 健康检查探对地址 / 内置源指向本仓库）",
       "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
       "localizedDescription": "Run iOS apps without actually installing them!",
-      "iconURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
+      "iconURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/source-icon.png",
       "tintColor": "#0784FC",
       "category": "utilities",
       "size": 33959067,
       "screenshotURLs": [
-        "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/1.png"
+        "https://github.com/ifeelok/LiveContainer/releases/download/1.0/screenshot-1.png"
       ],
       "appPermissions": {
         "entitlements": [
