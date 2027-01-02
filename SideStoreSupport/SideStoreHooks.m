@@ -100,7 +100,13 @@ NSURL* SideStoreSource_hook_altStoreSourceURL(id self, SEL cmd) {
     static NSURL* sourceURL = nil;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        sourceURL = [NSURL URLWithString:@"https://github.com/LiveContainer/LiveContainer/releases/download/1.0/apps_ss_lc.json"];
+        // fork: 这里会 method_setImplementation 掉 SideStore 的 Source.altStoreSourceURL，
+        //       所以 SideStore 侧 AppConstants.Sources.sideStoreCommunitySourceURL 的改动
+        //       在二合一里完全不生效（SS 5c3164a 就是被这一行遮蔽的）。内置源必须改这里。
+        //       原值指向上游 LiveContainer 仓库的 apps_ss_lc.json（内容停留在 3.6.1 / 2025-08-19，
+        //       且国内经常抓不下来 → Sources 里那张源挂黄色感叹号）。
+        //       改成我们自己仓库 release 1.0 的 apps_hb.json（含 news、指向我们的 nightly）。
+        sourceURL = [NSURL URLWithString:@"https://github.com/ifeelok/LiveContainer/releases/download/1.0/apps_hb.json"];
     });
     return sourceURL;
 }
