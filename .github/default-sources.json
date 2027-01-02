@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "default": [
+    {
+      "identifier": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/apps_hb.json",
+      "sourceURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/apps_hb.json"
+    }
+  ],
+  "blocked": []
+}
