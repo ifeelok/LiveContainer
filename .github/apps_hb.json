@@ -84,7 +84,7 @@
           "date": "2027-01-02T00:00:00Z",
           "localizedDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1",
           "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
-          "size": 33882474
+          "size": 33959067
         }
       ],
       "releaseChannels": [
@@ -96,7 +96,7 @@
               "date": "2027-01-02T00:00:00Z",
               "localizedDescription": "二合一 nightly：LC 3.8.19-hb+self + SideStore 0.7.0-20270102.1+5c3164a（登录修复 / 心跳跟随设备间隔 / 3 App Limit 开关可用 / 健康检查探对地址 / 内置源指向本仓库）",
               "downloadURL": "https://github.com/ifeelok/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
-              "size": 33882474
+              "size": 33959067
             }
           ]
         }
