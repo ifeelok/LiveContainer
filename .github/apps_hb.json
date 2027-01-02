@@ -102,5 +102,16 @@
         }
       ]
     }
+  ],
+  "news": [
+    {
+      "identifier": "com.ifeelok.news.20270102",
+      "date": "2027-01-02T15:00:00Z",
+      "title": "二合一 nightly 3.8.19：SideStore 登录已修好",
+      "caption": "登录三处根因已修（client info 拼写导致 HTTP 503、缺 serial 导致 -29004、adi.pb 必须与设备描述成对）；心跳改为跟随设备回传的间隔并折叠刷屏日志；设置里的 Disable 3 App Limit 开关现在真的可用（关=3 / 开=10，需配合 lara-f2 删除 installd 标记）。",
+      "tintColor": "#0784FC",
+      "appID": "com.kdt.livecontainer",
+      "notify": false
+    }
   ]
 }
