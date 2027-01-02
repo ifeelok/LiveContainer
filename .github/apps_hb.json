@@ -5,7 +5,7 @@
   "description": "LiveContainer+SideStore 二合一 fork 的 App 源（ifeelok）。nightly 从这里取。",
   "iconURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/source-icon.png",
   "tintColor": "#0784FC",
-  "headerURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/source-header.png",
+  "headerURL": "https://github.com/ifeelok/LiveContainer/releases/download/1.0/source-header-v2.png",
   "website": "https://github.com/ifeelok/LiveContainer",
   "apps": [
     {
@@ -24,7 +24,7 @@
       "category": "utilities",
       "size": 33959067,
       "screenshotURLs": [
-        "https://github.com/ifeelok/LiveContainer/releases/download/1.0/screenshot-1.png"
+        "https://github.com/ifeelok/LiveContainer/releases/download/1.0/screenshot-1-v2.png"
       ],
       "appPermissions": {
         "entitlements": [
